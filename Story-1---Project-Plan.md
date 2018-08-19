@@ -3,7 +3,7 @@
 This goal of this project is to provide a platform for vision data analytics as a service.
 To provide analytical vision content that can drive innovation, vision data stored in different resources can be brought together to perform analysis.
 ### General Pipeline
-![General Pipeline](https://github.com/Masterqsx/UVDS/tree/master/docs/img/GeneralPipeline.jpg)
+![General Pipeline](img/GeneralPipeline.jpg)
 
 ### Framework Dependency
 #### [Spring Boot](https://spring.io/guides/gs/spring-boot/)
