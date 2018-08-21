@@ -15,7 +15,7 @@ Cr = wCr*(R - Y)
 ```
 ###### 2. Video Compression Standard
 We will use H.264 for this project since it is the most popular video streaming standard. The composition of H.264 compression is:
-![H.264.png](docs/img/H.264.png)
+![H.264.png](img/H.264.png)
 A image can be divided into different `slices` and `NAL(Network Abstraction Layer)` is a unit that can contain payload or meta data.
 
 `Reference Frames` can be used to compress block with the same frame. `Motion Vectors` can be used for `Block Matching` that can use the stored residual and vector to construct current block.
@@ -23,7 +23,7 @@ A image can be divided into different `slices` and `NAL(Network Abstraction Laye
 ###### 3. Digital Multimedia Container Format
 **1. MPEG-4 (MP4) Format**  
 The file specification of MP4 looks like this:
-![MP4Format](docs/img/MP4Format.jpg)
+![MP4Format](img/MP4Format.jpg)
 `MoovBox` block stores all meta data for decoding. So the larger the video is, the larger this block is. That is why streaming MP4 file is slow since player needs to download complete `MoovBox` at first.
 
 **2. m3u8 Format**  
