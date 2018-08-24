@@ -31,7 +31,7 @@ The difference between Gradle plugin, module dependecy and build classpath is:
 
 We can see a lot Gradle script like this:
 ```Gradle
-buildScript {
+buildscript {
     repositories {
          mavenCentral()
     }
