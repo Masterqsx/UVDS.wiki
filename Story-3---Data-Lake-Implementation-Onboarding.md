@@ -1,7 +1,7 @@
-## Story 3 - Data Lake Implementation - Onboard Incoming Video into Structured Model
+## Story 3 - Data Lake Implementation - Onboard Incoming Media into Structured Model
 ### Description
-This task is about publishing ingested video into
-a unified data model which will tag each video for future search or classification.
+This task is about publishing ingested media into
+a unified data model which will tag each media for future search or classification.
 
 ### Instruction
 #### Video Processing basic
