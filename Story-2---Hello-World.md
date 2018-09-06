@@ -108,9 +108,19 @@ protected Application configure() {
 ```
 (?)The reason inject Spring ApplicationContext into Jersey Configuration is necessary is: the plugin we configured need a valid Spring ApplicationContext
 
-For integration test, we can simply follow the instruction. There are two web clients we can use for test. `WebTestClient` in newly implemented Spring Webflux module; `TestRestTemplate` in Spring Boot starter test module.
+In order to use Jersey Test Framework and its in memory container, we need to put these two lines into `build.gradle`
+```Gradle
+testImplementation 'org.glassfish.jersey.test-framework:jersey-test-framework-core:2.27'
+testImplementation 'org.glassfish.jersey.test-framework.providers:jersey-test-framework-provider-inmemory:2.27'
+```
 
-##### Note : What is the a basic Web Application
+For integration test, we can simply follow the instruction. There are two web clients we can use for test. `WebTestClient` in newly implemented Spring Webflux module; `TestRestTemplate` in Spring Boot starter test module. Since `WebTestClient` use Spring Webflux module, we need to add this into `build.gralde`
+```Gradle
+implementation 'org.springframework.boot:spring-boot-starter-webflux'
+```
+
+__**Note : What is the a basic Web Application__
+
 ###### Phase 1: With Only Socket
 I wrote a scalable bank server before. This server is based on TCP connection(which means not even HTTP). The architecture looks like this:
 ![Scalable Bank Server](img/ScalableBankServerArch.jpeg)
@@ -140,10 +150,11 @@ As we can see, with HTTP and Django, we simplify our application in these aspect
 
 The web application architectures above are just toys. Instead of doing those things that have been done, we should focus more on business logic. We will take advantages of frameworks which cover 5 aspects above with Nginx, Kafka, Hibernate, Tomcat and Avro.
 
-##### Note : What is RESTFul
+__**Note : What is RESTFul__
+
 //TODO
 
-##### Note : What is JAVA servlet
+__**Note : What is JAVA servlet__
 
 Java servlet is a pretty old tech. It is a Java class which is used to determine what to do when receiving certain Http request (depending on the type, url.... of the Http request). When we write servlets, we actually implement ```javax.servlet.Servlet``` interface. It works with servlet container like Tomcat which handles the networking side(e.g. parsing Http request, connection handling etc)(With web.xml to configure servlet in container). A basic example of Java Servlet code looks like this:
 ```java
@@ -181,12 +192,12 @@ public class HelloWorld extends HttpServlet {
 ```
 Then what is the difference between Jersey and Servlet? Actually some Jax-RS framework like Jersey simplify the way we write servlet. Jersey can transform the annotation and POJO we write into servlet.
 
-##### Note : What is IOC
+__**Note : What is IOC__
 
 Inverse of Control aka IOC is an idea of decoupling related components. One simple advantage is, sometimes, we may find upper level components contain lower level components as fields. When we initialize a object of lower level components, we may construct it in upper level components since upper level own lower level. But this implementation has some disadvantages. One of them is there is no way to easily mock lower level(mockito does not support, powermock can mock constructer or static but it has some class loader issue, you need to ignore certain class). But if we can let lower component initialize its object and return, we actually handle the control to lower level. That is what we called IOC.
 
 
-##### Note : What is Bean in Spring Framework
+__**Note : What is Bean in Spring Framework__
 
 As we mentioned in the previous, Spring Framework is helpful for implementing IOC and AOP. The objects that form the backbone of the application and managed by the Spring IOC container are beans. It could be a Data Access Object or any other component.
 
