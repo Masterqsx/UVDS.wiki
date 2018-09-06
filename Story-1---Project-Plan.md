@@ -16,7 +16,7 @@ To provide analytical vision content that can drive innovation, vision data stor
   - Project Build and Management Framework
   - Alternative: Maven(worse script)
 
-#### [MySQL 8.0](https://dev.mysql.com/doc/refman/8.0/en/tutorial.html)
+#### [MySQL](https://dev.mysql.com/doc/refman/8.0/en/tutorial.html)
   - RDBMS
   - Alternative: PostgreSQL
 

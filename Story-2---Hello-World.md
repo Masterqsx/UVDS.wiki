@@ -31,7 +31,7 @@ The difference between Gradle plugin, module dependecy and build classpath is:
 
 We can see a lot Gradle script like this:
 ```Gradle
-buildScript {
+buildscript {
     repositories {
          mavenCentral()
     }
@@ -71,6 +71,8 @@ dependencies {
 The plugin ```io.spring.dependency-management``` is used to load the defined dependency.
 
 The ```testImplementation```, ```Implementation``` is the replacement of the old ```compile``` and ```testCompile```.
+
+The `jar` block is used to define output jar package.
 
 The ```org.springframework.boot:spring-boot-starter-jersey``` is a predefined dependency aggregation for Jersey users This includes some most common modules when building a web application with Jersey. `org.springframework.boot:spring-boot-starter-test` is similar dependency but for test.
 
